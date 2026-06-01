@@ -1,0 +1,21 @@
+# Copy to wrangler.toml and fill in your values.
+name = "xhttp-sub-worker"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+account_id = "<YOUR_CF_ACCOUNT_ID>"
+
+[vars]
+# The secret URL prefix that gates the worker. Generate one: openssl rand -hex 16
+SECRET = "<LONG_RANDOM_PATH_SEGMENT>"
+
+[[kv_namespaces]]
+binding = "SUBS"
+id = "<YOUR_KV_NAMESPACE_ID>"
+# For `wrangler dev --remote`, also set: preview_id = "<YOUR_KV_NAMESPACE_ID>"
+
+# Scoped route. The pattern MUST be a distinct secret prefix on your CDN host.
+# NEVER use `<host>/*` — it would intercept every path on that host (e.g. an
+# existing reverse-proxy/tunnel) at the CF edge and cause an outage.
+[[routes]]
+pattern = "<your-cdn-domain>/<SECRET>/*"
+zone_name = "<your-zone>"
